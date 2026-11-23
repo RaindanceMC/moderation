@@ -161,7 +161,7 @@ public final class AntiCheatCommand implements BasicCommand {
             live.messages().send(sender, "anticheat.nowhere-to-go-back");
             return;
         }
-        viewer.teleportAsync(where).thenRun(() -> live.messages().send(viewer, "anticheat.back"));
+        viewer.teleportAsync(where);
     }
 
     /**

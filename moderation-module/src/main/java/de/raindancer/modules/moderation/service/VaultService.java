@@ -100,7 +100,6 @@ public final class VaultService implements IModerationService {
         }
         player.getInventory().setItemInMainHand(hammer);
         save(player.getUniqueId());
-        messages.send(player, "moderation.vault.drawn");
         return true;
     }
 

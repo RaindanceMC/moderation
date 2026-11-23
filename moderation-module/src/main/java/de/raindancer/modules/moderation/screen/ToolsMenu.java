@@ -174,7 +174,7 @@ public final class ToolsMenu extends ModerationScreen {
         return Character.toUpperCase(word.charAt(0)) + word.substring(1);
     }
 
-    /** Actually does it, and says so — the same wording the command uses. */
+    /** Actually does it; on somebody else it says so, on oneself the bars show it. */
     private void doVital(Vital vital) {
         switch (vital) {
             case HEAL -> services().players().heal(subject);
@@ -183,8 +183,8 @@ public final class ToolsMenu extends ModerationScreen {
             case STARVE -> services().players().food(subject, Vital.STARVE_TO);
         }
         services().staff().recordVital(viewer, subject, subjectName, vital);
-        tell(vital.messageKey() + (themselves() ? ".done" : ".done-other"), "player", subjectName);
         if (!themselves()) {
+            tell(vital.messageKey() + ".done-other", "player", subjectName);
             Player them = services().server().getPlayer(subject);
             if (them != null) {
                 services().messages().send(them, vital.messageKey() + ".received",
