@@ -114,7 +114,7 @@ public record PlayerOverview(UUID id, String name, List<String> oldNames, Presen
 
     /** Floodgate gives Bedrock players an id with nothing in its upper half, and usually a name starting with a dot. */
     public static boolean isBedrock(UUID id, String name) {
-        return (id != null && id.getMostSignificantBits() == 0) || (name != null && name.startsWith("."));
+        return de.raindancer.core.platform.client.Bedrock.is(id) || (name != null && name.startsWith("."));
     }
 
     public boolean bedrock() {

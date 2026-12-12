@@ -21,8 +21,8 @@
     <!-- This repository's own versions: bump them here. CI publishes a new version on the next push to master. -->
     <properties>
         <modules-wrapper.version>1.13.0</modules-wrapper.version>
-        <rainscore.version>2.103.0</rainscore.version>
-        <moderation-module.version>3.31.1</moderation-module.version>
+        <rainscore.version>2.124.0</rainscore.version>
+        <moderation-module.version>3.31.2</moderation-module.version>
     </properties>
 
     <modules>

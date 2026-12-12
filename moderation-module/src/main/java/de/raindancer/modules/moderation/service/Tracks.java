@@ -43,9 +43,8 @@ public final class Tracks implements IModerationService {
         return tracks.size();
     }
 
-    /** Floodgate gives Bedrock players an id whose upper half is zero. */
     public static boolean isBedrock(UUID id) {
-        return id != null && id.getMostSignificantBits() == 0;
+        return de.raindancer.core.platform.client.Bedrock.is(id);
     }
 
     @Override
